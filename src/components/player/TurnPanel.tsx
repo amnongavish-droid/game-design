@@ -1,6 +1,8 @@
 import type { Color, TurnAction } from '../../engine/types';
+import type { DisplayObject } from '../../state/useGame';
 import { CARD_DEFS } from './cardDefs';
 import { Card } from './Card';
+import { WildCardScroller, WildCardTile } from './WildCardControl';
 
 function actionToCardId(action: TurnAction): string {
   switch (action.type) {
@@ -50,6 +52,8 @@ function UndoIcon() {
 
 interface Props {
   currentPlayer: Color;
+  pool: number;
+  objects: DisplayObject[];
   disabled: boolean;
   pendingAction: TurnAction | null;
   onSelect: (action: TurnAction) => void;
@@ -58,7 +62,7 @@ interface Props {
   onUndo: () => void;
 }
 
-export function TurnPanel({ currentPlayer, disabled, pendingAction, onSelect, onConfirm, canUndo, onUndo }: Props) {
+export function TurnPanel({ currentPlayer, pool, objects, disabled, pendingAction, onSelect, onConfirm, canUndo, onUndo }: Props) {
   const selectedId = pendingAction ? actionToCardId(pendingAction) : null;
 
   return (
@@ -74,7 +78,18 @@ export function TurnPanel({ currentPlayer, disabled, pendingAction, onSelect, on
               onClick={() => onSelect(def.action)}
             />
           ))}
+          <WildCardTile selected={selectedId === 'wild-card'} disabled={disabled} onSelect={onSelect} />
         </div>
+
+        {pendingAction?.type === 'wild-card' && (
+          <WildCardScroller
+            pool={pool}
+            objects={objects}
+            value={pendingAction.livesPerObject}
+            disabled={disabled}
+            onSelect={onSelect}
+          />
+        )}
 
         <div className="turn-panel__actions">
           <button

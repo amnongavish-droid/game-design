@@ -2,12 +2,10 @@ import type { UseGame } from '../../state/useGame';
 import { FieldCanvas } from './FieldCanvas';
 import { TurnPanel } from './TurnPanel';
 import { SimulationOverlay } from './SimulationOverlay';
-import { StatsBar } from './StatsBar';
 import { ResultOverlay } from './ResultOverlay';
 import { StartScreen } from './StartScreen';
 import { ColorPanel } from './ColorPanel';
 import { Thermometer } from './Thermometer';
-import { WildCardControl } from './WildCardControl';
 
 export function PlayerView({ game }: { game: UseGame }) {
   const {
@@ -43,21 +41,9 @@ export function PlayerView({ game }: { game: UseGame }) {
 
   return (
     <div className="player-view">
-      <div className="top-row">
-        <StatsBar round={state.round} steadyRoundsCount={state.steadyRoundsCount} />
-        <Thermometer pool={displayPool} />
-        {state.status === 'in-progress' && !oneColorEliminated && (
-          <WildCardControl
-            pool={displayPool}
-            objects={displayObjects}
-            pendingAction={pendingAction}
-            onSelect={selectAction}
-            disabled={controlsDisabled}
-          />
-        )}
-      </div>
+      <Thermometer pool={displayPool} />
 
-      <div className="field-row">
+      <div className="color-row">
         <div className="color-panel-slot">
           {blueObject && (
             <ColorPanel
@@ -73,11 +59,6 @@ export function PlayerView({ game }: { game: UseGame }) {
               Check Sustainability
             </button>
           )}
-        </div>
-
-        <div className="field-wrapper">
-          <FieldCanvas objects={displayObjects} fromObjects={fromObjects} isSimulating={isSimulating} />
-          {isSimulating && progress && <SimulationOverlay pass={progress.pass} totalPasses={progress.totalPasses} />}
         </div>
 
         <div className="color-panel-slot">
@@ -98,11 +79,20 @@ export function PlayerView({ game }: { game: UseGame }) {
         </div>
       </div>
 
+      <div className="field-row">
+        <div className="field-wrapper">
+          <FieldCanvas objects={displayObjects} fromObjects={fromObjects} isSimulating={isSimulating} />
+          {isSimulating && progress && <SimulationOverlay pass={progress.pass} totalPasses={progress.totalPasses} />}
+        </div>
+      </div>
+
       <ResultOverlay status={state.status} winner={state.winner} pool={state.pool} onPlayAgain={resetGame} />
 
       {state.status === 'in-progress' && !oneColorEliminated && (
         <TurnPanel
           currentPlayer={state.currentPlayer}
+          pool={displayPool}
+          objects={displayObjects}
           disabled={controlsDisabled}
           pendingAction={pendingAction}
           onSelect={selectAction}
