@@ -26,7 +26,7 @@ body {
 .app {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 16px;
+  padding: max(16px, env(safe-area-inset-top)) 16px 16px;
 }
 
 .app__top-bar {
@@ -885,6 +885,30 @@ button:not(:disabled):hover {
   }
 }
 
+/* ---------- Upright phone ---------- */
+
+.rotate-prompt {
+  display: none;
+}
+
+/* Touch screens only, so a narrow desktop window is left alone. */
+@media (orientation: portrait) and (max-width: 600px) and (pointer: coarse) {
+  .rotate-prompt {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: center;
+    background: #0f172a;
+    color: var(--bone);
+  }
+}
+
 /* ---------- Landscape phone ---------- */
 
 /* A phone held sideways has plenty of width but very little height, so the whole board is
@@ -895,7 +919,8 @@ button:not(:disabled):hover {
 @media (orientation: landscape) and (max-height: 500px) {
   .app {
     max-width: none;
-    padding: 4px max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left));
+    padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   }
 
   .app__top-bar {
@@ -968,6 +993,9 @@ button:not(:disabled):hover {
      the 204px reserve is the top bar, meter, counters, two button lines and gaps added up. */
   .field-canvas {
     height: calc(100vh - 204px);
+    /* dvh is the height actually visible once the phone browser's toolbars are counted. The
+       floor keeps the field readable on very short screens, at the cost of a little scroll. */
+    height: max(110px, calc(100dvh - 204px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     width: auto;
     max-width: 46vw;
   }

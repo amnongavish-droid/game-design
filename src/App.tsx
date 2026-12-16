@@ -4,6 +4,7 @@ import { PlayerView } from './components/player/PlayerView';
 import { StatsBar } from './components/player/StatsBar';
 import { SettingsPanel } from './components/SettingsPanel';
 import { RulesPanel } from './components/RulesPanel';
+import { RotatePrompt } from './components/RotatePrompt';
 
 export function App() {
   const { soundEnabled, setSoundEnabled } = useSettings();
@@ -20,6 +21,7 @@ export function App() {
         </div>
       </div>
       <PlayerView game={game} />
+      <RotatePrompt />
     </div>
   );
 }

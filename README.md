@@ -62,6 +62,9 @@ while it's selected.
 
 ## On a phone
 
+Held upright, a phone is asked to turn sideways (with an option to play upright
+anyway).
+
 Held sideways, the whole board fits one screen with no scrolling: the meter and
 each counter shrink to a single line, the field is sized off the viewport
 height, and the buttons collapse to short sigil-and-name tiles. The meter's tick
