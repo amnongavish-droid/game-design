@@ -39,6 +39,14 @@ rule change. The **Round** counter (and the round number logged to the CSV)
 only counts turns where an encounter simulation actually ran — pausing or
 playing the wild card doesn't advance it.
 
+## Play online
+
+https://amnongavish-droid.github.io/game-design/
+
+This is served by GitHub Pages from the built files on the `gh-pages` branch. It
+does not update when `main` changes; the site has to be rebuilt
+(`npx vite build --base=./`) and pushed to that branch.
+
 ## Wild card
 
 Instead of playing a card, either player can spend their turn on the wild
