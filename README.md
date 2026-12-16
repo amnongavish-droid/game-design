@@ -54,7 +54,7 @@ to the other color immediately.
 
 ## Screen layout
 
-From the top: the round and steady streak counters (middle of the top bar), the
+From the top: the round and steady streak counters (next to the title), the
 livelihood meter, the Blue and Green counters side by side, the elliptical
 field, and the action buttons in two lines of four (the wild card is the last
 one). Confirm and undo sit beside the buttons, as does the wild card's slider
